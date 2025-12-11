@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动画精灵表切割与预览</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="controls">
+      <h1>素材切割</h1>
+      <div class="control-group">
+        <label>上传图片</label>
+        <input id="fileInput" type="file" accept="image/*" multiple>
+      </div>
+      <div class="control-group grid">
+        <label>行列选择</label>
+        <div class="grid-row">
+          <input id="rowsInput" type="number" min="1" value="4"> ×
+          <input id="colsInput" type="number" min="1" value="4">
+        </div>
+        <div class="preset">
+          <button data-grid="2x2">2×2</button>
+          <button data-grid="4x4">4×4</button>
+          <button data-grid="6x6">6×6</button>
+          <button data-grid="3x5">3×5</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <label><input id="removeBg" type="checkbox"> 白底抠图</label>
+        <div class="slider">
+          <label>容差 <input id="tolerance" type="range" min="0" max="64" value="16"></label>
+        </div>
+        <div class="slider">
+          <label>羽化 <input id="feather" type="range" min="0" max="10" value="2"></label>
+        </div>
+      </div>
+      <div class="control-group buttons">
+        <button id="sliceBtn" disabled>切割</button>
+        <button id="downloadBtn" disabled>下载所有</button>
+        <button id="batchDownloadBtn" disabled>批量切割并下载</button>
+        <button id="gifBtn" disabled>生成GIF</button>
+      </div>
+      <div class="control-group playback">
+        <label>帧率(FPS)</label>
+        <input id="fpsInput" type="number" min="1" max="60" value="12">
+        <div class="playback-buttons">
+          <button id="playBtn" disabled>播放</button>
+          <button id="pauseBtn" disabled>暂停</button>
+          <button id="stopBtn" disabled>停止</button>
+        </div>
+      </div>
+      <div class="status" id="status"></div>
+    </aside>
+    <main class="content">
+      <section class="source">
+        <h2>源图预览</h2>
+        <div class="control-group">
+          <label>预览文件</label>
+          <select id="fileSelect" disabled></select>
+        </div>
+        <div class="image-wrap"><img id="sourcePreview" alt="预览"></div>
+        <div id="meta"></div>
+      </section>
+      <section class="frames">
+        <h2>帧缩略图</h2>
+        <div id="thumbs" class="thumbs"></div>
+      </section>
+      <section class="frame-detail">
+        <h2>单帧预览</h2>
+        <div class="detail-wrap">
+          <canvas id="frameCanvas" width="256" height="256"></canvas>
+        </div>
+        <div class="detail-actions">
+          <span id="frameMeta"></span>
+          <button id="frameDownloadBtn" disabled>下载该帧</button>
+        </div>
+      </section>
+      <section class="playback-canvas">
+        <h2>播放预览</h2>
+        <canvas id="playCanvas" width="512" height="512"></canvas>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
